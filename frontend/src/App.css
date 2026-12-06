@@ -1,0 +1,207 @@
+.app {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  min-height: 100vh;
+}
+
+.barra-lateral {
+  background: var(--azul-noche);
+  color: white;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.logo span {
+  color: var(--azul-cielo);
+}
+
+.navegacion {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+
+.navegacion a {
+  color: var(--azul-hielo);
+  text-decoration: none;
+  padding: .6rem .75rem;
+  border-radius: 6px;
+}
+
+.navegacion a:hover {
+  background: var(--azul-profundo);
+}
+
+.navegacion a.active {
+  background: var(--azul-cielo);
+  color: var(--azul-noche);
+  font-weight: bold;
+}
+
+.contenido-principal {
+  padding: 1.5rem;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.texto-suave {
+  color: var(--azul-acero);
+  margin: .25rem 0;
+}
+
+.etiqueta {
+  background: var(--azul-hielo);
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  font-size: .8rem;
+}
+
+.tarjetas-resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.tarjeta strong {
+  font-size: 1.8rem;
+}
+
+.boton,
+button {
+  background: var(--azul-profundo);
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: .55rem 1rem;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.boton:hover,
+button:hover:not(:disabled) {
+  background: var(--azul-acero);
+}
+
+.boton-secundario {
+  background: transparent;
+  color: var(--azul-profundo);
+  border: 1px solid var(--azul-profundo);
+}
+
+.boton-peligro {
+  background: var(--error);
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.filtros label,
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  font-size: .9rem;
+}
+
+input,
+select,
+textarea {
+  padding: .5rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: white;
+}
+
+.formulario {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 1.25rem;
+  max-width: 520px;
+}
+
+.formulario form {
+  display: grid;
+  gap: .9rem;
+}
+
+.error-campo {
+  color: var(--error);
+  font-size: .8rem;
+}
+
+.mensaje {
+  padding: .75rem 1rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--azul-hielo) 40%, white);
+}
+
+.mensaje-error {
+  background: #fdecea;
+  color: var(--error);
+}
+
+.paginacion {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+@media (max-width: 800px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .barra-lateral {
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    padding: .75rem;
+    gap: 1rem;
+  }
+
+  .navegacion {
+    flex-direction: row;
+  }
+
+  .navegacion a {
+    white-space: nowrap;
+  }
+
+  .contenido-principal {
+    padding: 1rem;
+  }
+}
