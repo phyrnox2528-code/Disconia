@@ -1,4 +1,5 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
+import useAuth from '../hooks/useAuth'
 
 const enlaces = [
   { ruta: '/', texto: 'Panel', fin: true },
@@ -11,6 +12,15 @@ const enlaces = [
 
 // crea el menú lateral del panel de administración
 function SideBar() {
+  const { usuario, logout } = useAuth()
+  const navigate = useNavigate()
+
+  // cierra la sesión y regresa al inicio de sesión
+  function salir() {
+    logout()
+    navigate('/login', { replace: true })
+  }
+
   return (
     <aside className="barra-lateral">
       <div className="logo">Disco<span>nia</span></div>
@@ -19,6 +29,11 @@ function SideBar() {
           <NavLink key={e.ruta} to={e.ruta} end={e.fin}>{e.texto}</NavLink>
         ))}
       </nav>
+      <div className="usuario-activo">
+        <p className="usuario-nombre">{usuario?.nombre}</p>
+        <p className="usuario-rol">{usuario?.rol === 'admin' ? 'Administrador' : 'Vendedor'}</p>
+        <button type="button" className="boton-salir" onClick={salir}>Cerrar sesión</button>
+      </div>
     </aside>
   )
 }
