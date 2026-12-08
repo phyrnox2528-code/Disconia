@@ -23,10 +23,25 @@ function getClientData(body) {
 
 function handleError(res, error) {
 
+    if (error.status) {
+
+        return res.status(error.status).json({
+            message: error.message
+        });
+    }
+
+    if (error.code === 11000) {
+
+        return res.status(409).json({
+            message: 'El correo electrónico ya está registrado'
+        });
+    }
+
     if (
         error.name === 'ValidationError' ||
         error.name === 'CastError'
     ) {
+
         return res.status(400).json({
             message: error.message
         });

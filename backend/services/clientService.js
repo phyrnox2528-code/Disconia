@@ -1,20 +1,74 @@
 const Client = require('../models/Client');
+const Sale = require('../models/Sale');
+const HttpError = require('../utils/httpError');
 
 class ClientService {
 
     async find() {
+
         return await Client.find();
     }
 
     async findOne(id) {
+
         return await Client.findById(id);
     }
 
     async create(data) {
+
+        if (typeof data.email !== 'string') {
+
+            throw new HttpError(
+                400,
+                'El correo electrónico es obligatorio'
+            );
+        }
+
+        data.email = data.email.trim().toLowerCase();
+
+        const existingClient = await Client.findOne({
+            email: data.email
+        });
+
+        if (existingClient) {
+
+            throw new HttpError(
+                409,
+                'El correo electrónico ya está registrado'
+            );
+        }
+
         return await Client.create(data);
     }
 
     async update(id, data) {
+
+        if (data.email !== undefined) {
+
+            if (typeof data.email !== 'string') {
+
+                throw new HttpError(
+                    400,
+                    'Correo electrónico inválido'
+                );
+            }
+
+            data.email = data.email.trim().toLowerCase();
+
+            const existingClient = await Client.findOne({
+                email: data.email,
+                _id: { $ne: id }
+            });
+
+            if (existingClient) {
+
+                throw new HttpError(
+                    409,
+                    'El correo electrónico ya está registrado'
+                );
+            }
+        }
+
         return await Client.findByIdAndUpdate(
             id,
             data,
@@ -26,6 +80,19 @@ class ClientService {
     }
 
     async delete(id) {
+
+        const existingSale = await Sale.exists({
+            client: id
+        });
+
+        if (existingSale) {
+
+            throw new HttpError(
+                409,
+                'No se puede eliminar un cliente con ventas asociadas'
+            );
+        }
+
         return await Client.findByIdAndDelete(id);
     }
 }
