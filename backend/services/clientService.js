@@ -4,10 +4,63 @@ const HttpError = require('../utils/httpError');
 
 class ClientService {
 
-    async find() {
+    async find(search = '', page = 1, limit = 10) {
 
-        return await Client.find();
-    }
+    const skip = (page - 1) * limit;
+
+    const escapedSearch = search.replace(
+        /[.*+?^${}()|[\]\\]/g,
+        '\\$&'
+    );
+
+    const filter = search ? {
+
+        $or: [
+            {
+                name: {
+                    $regex: escapedSearch,
+                    $options: 'i'
+                }
+            },
+            {
+                email: {
+                    $regex: escapedSearch,
+                    $options: 'i'
+                }
+            },
+            {
+                phone: {
+                    $regex: escapedSearch,
+                    $options: 'i'
+                }
+            }
+        ]
+
+    } : {};
+
+    const [clients, total] = await Promise.all([
+
+        Client.find(filter)
+            .sort({
+                createdAt: -1,
+                _id: -1
+            })
+            .skip(skip)
+            .limit(limit),
+
+        Client.countDocuments(filter)
+    ]);
+
+    return {
+        data: clients,
+        pagination: {
+            total,
+            page,
+            limit,
+            totalPages: Math.ceil(total / limit)
+        }
+    };
+}
 
     async findOne(id) {
 

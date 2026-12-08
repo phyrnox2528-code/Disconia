@@ -56,11 +56,37 @@ async function getAll(req, res) {
 
     try {
 
-        const clients = await service.find();
+        const search = String(
+            req.query.search || ''
+        ).trim().slice(0, 100);
+
+        const page = Number(req.query.page ?? 1);
+
+        const limit = Number(req.query.limit ?? 10);
+
+        if (
+            !Number.isInteger(page) ||
+            !Number.isInteger(limit) ||
+            page < 1 ||
+            limit < 1 ||
+            limit > 100
+        ) {
+
+            return res.status(400).json({
+                message: 'Parámetros de paginación inválidos'
+            });
+        }
+
+        const clients = await service.find(
+            search,
+            page,
+            limit
+        );
 
         res.json(clients);
 
     } catch (error) {
+
         handleError(res, error);
     }
 }
