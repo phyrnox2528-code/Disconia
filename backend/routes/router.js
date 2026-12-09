@@ -1,8 +1,11 @@
+
 const express = require('express');
 const { auth } = require('../middlewares/auth');
 const authRouter = require('./authRouter');
 const artistsRouter = require('./artistsRouter');
-const clientRoutes = require('./routes/clientRoutes');
+const genresRouter = require('./genresRouter');
+const cdsRouter = require('./cdsRouter');
+const clientRouter = require('./clientRouter');
 
 function routerAPI(app){
     const router = express.Router();
@@ -15,8 +18,9 @@ function routerAPI(app){
     // Rutas privadas: sin token responden 401
     router.use('/artists', auth, artistsRouter);
 
-    // Aquí se irán agregando (siempre con auth): genres, cds, customers, orders y dashboard
-    app.use('/api/clients', clientRoutes);
+    router.use('/genres', auth, genresRouter);
+    router.use('/cds', auth, cdsRouter);
+    app.use('/api/clients', clientRouter);
 }
 
 module.exports = routerAPI;
