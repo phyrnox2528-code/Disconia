@@ -11,6 +11,7 @@ import Cds from './pages/Cds'
 import CdFormulario from './pages/CdFormulario'
 import CdDetalle from './pages/CdDetalle'
 import Clients from './pages/Clients'
+import Sales from './pages/Sale'
 import useAuth from './hooks/useAuth'
 import './App.css'
 
@@ -29,6 +30,7 @@ function App() {
                 <Route element={<PanelLayout />}>
                     <Route path="/" element={<Panel />} />
                     <Route path="/clientes" element={<Clients user={usuario} />} />
+                    <Route path="/ventas" element={<Sales user={usuario} />} />
 
                     {/* Artistas */}
                     <Route path="/artistas" element={<Artistas />} />

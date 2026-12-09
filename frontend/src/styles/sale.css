@@ -1,0 +1,165 @@
+.sales-page {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.sale-panel {
+    background: white;
+    color: #1e293b;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000015;
+}
+
+.sale-panel h2 {
+    margin-top: 0;
+}
+
+.sales-page label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.sales-page select,
+.sales-page input,
+.sales-page textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.sales-page textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.sale-product-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    align-items: center;
+    gap: 15px;
+}
+
+.sales-page button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sales-page button:hover {
+    opacity: 0.85;
+}
+
+.sales-page button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.sale-table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 15px;
+}
+
+.sale-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.sale-table th,
+.sale-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+.sale-table th {
+    background: #f1f5f9;
+}
+
+.sale-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sale-total {
+    text-align: right;
+    font-size: 25px;
+    font-weight: bold;
+    color: #15803d;
+    margin: 20px 0;
+}
+
+.sales-page .sale-danger {
+    background: #dc2626;
+}
+
+.sales-page .sale-delivered {
+    background: #16a34a;
+}
+
+.sale-status {
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.sale-status.pendiente {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.sale-status.entregado {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.sale-status.cancelado {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.sale-error {
+    color: #991b1b;
+    background: #fee2e2;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.sale-success {
+    color: #166534;
+    background: #dcfce7;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+
+    .sales-page {
+        padding: 12px;
+    }
+
+    .sale-panel {
+        padding: 15px;
+    }
+
+    .sale-product-form {
+        grid-template-columns: 1fr;
+    }
+
+    .sale-total {
+        font-size: 20px;
+    }
+}
