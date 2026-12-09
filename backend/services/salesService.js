@@ -201,22 +201,30 @@ class SaleService {
 
     async delete(id) {
 
-        const sale = await Sale.findOneAndDelete({
-            _id: id,
-            status: 'cancelado'
-        });
+    const sale = await Sale.findOneAndDelete({
+        _id: id,
+        status: 'cancelado'
+    });
 
-        if (!sale) {
-
-            throw new HttpError(
-                409,
-                'Solo se pueden eliminar ventas canceladas'
-            );
-        }
-
+    if (sale) {
         return sale;
     }
 
+    const exists = await Sale.exists({ _id: id });
+
+    if (!exists) {
+
+        throw new HttpError(
+            404,
+            'Venta no encontrada'
+        );
+    }
+
+    throw new HttpError(
+        409,
+        'Solo se pueden eliminar ventas canceladas'
+    );
+}
     async reserveStock(details, session) {
 
         for (const item of details) {
@@ -246,6 +254,76 @@ class SaleService {
             }
         }
     }
+
+    async changeStatus(id, newStatus) {
+
+    if (!['entregado', 'cancelado'].includes(newStatus)) {
+
+        throw new HttpError(
+            400,
+            'Estado de venta inválido'
+        );
+    }
+
+    let result;
+
+    await mongoose.connection.transaction(
+        async session => {
+
+            const sale = await Sale.findById(id)
+                .session(session);
+
+            if (!sale) {
+
+                throw new HttpError(
+                    404,
+                    'Venta no encontrada'
+                );
+            }
+
+            if (sale.status !== 'pendiente') {
+
+                throw new HttpError(
+                    409,
+                    `No se puede cambiar una venta ${sale.status}`
+                );
+            }
+
+            if (newStatus === 'cancelado') {
+
+                for (const item of sale.details) {
+
+                    const cd = await CD.findByIdAndUpdate(
+                        item.cd,
+                        {
+                            $inc: {
+                                stock: item.quantity
+                            }
+                        },
+                        {
+                            session,
+                            new: true
+                        }
+                    );
+
+                    if (!cd) {
+
+                        throw new HttpError(
+                            409,
+                            'No se pudo restituir el inventario'
+                        );
+                    }
+                }
+            }
+
+            sale.status = newStatus;
+
+            result = await sale.save({ session });
+        }
+    );
+
+    return result;
+}
 }
 
 module.exports = SaleService;

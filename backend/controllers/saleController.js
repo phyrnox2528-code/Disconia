@@ -99,10 +99,28 @@ async function remove(req, res) {
     }
 }
 
+async function changeStatus(req, res) {
+
+    try {
+
+        const sale = await service.changeStatus(
+            req.params.id,
+            req.body.status
+        );
+
+        res.json(sale);
+
+    } catch (error) {
+
+        handleError(res, error);
+    }
+}
+
 module.exports = {
     getAll,
     getById,
     create,
     update,
-    remove
+    remove,
+    changeStatus
 };
