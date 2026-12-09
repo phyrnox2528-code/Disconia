@@ -1,0 +1,95 @@
+.clients-page {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.clients-header,
+.client-panel {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.clients-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.clients-header h1,
+.client-panel h2 {
+  margin: 0;
+}
+
+.client-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.client-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-buttons,
+.client-actions,
+.client-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.form-buttons,
+.client-pagination {
+  grid-column: 1 / -1;
+}
+
+.client-search {
+  width: 100%;
+}
+
+.client-error,
+.client-success {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.client-error {
+  color: var(--error);
+  background: #fdecea;
+}
+
+.client-success {
+  background: color-mix(in srgb, var(--azul-hielo) 40%, white);
+}
+
+.empty-state {
+  padding: 1rem;
+  text-align: center;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.client-table th,
+.client-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--borde);
+}
+
+.client-pagination {
+  justify-content: center;
+}

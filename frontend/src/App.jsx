@@ -10,20 +10,26 @@ import Generos, { GeneroFormulario } from './pages/Generos'
 import Cds from './pages/Cds'
 import CdFormulario from './pages/CdFormulario'
 import CdDetalle from './pages/CdDetalle'
+import Clients from './pages/Clients'
+import useAuth from './hooks/useAuth'
 import './App.css'
 
 // junta las páginas públicas y las privadas del panel
 function App() {
+    const { usuario } = useAuth()
+
     return (
         <Routes>
             {/* públicas */}
             <Route path="/login" element={<Login />} />
             <Route path="/registro" element={<Register />} />
 
-      {/* privadas: sin sesión redirigen a /login */}
+            {/* privadas: sin sesión redirigen a /login */}
             <Route element={<ProtectedRoute />}>
                 <Route element={<PanelLayout />}>
                     <Route path="/" element={<Panel />} />
+                    <Route path="/clientes" element={<Clients user={usuario} />} />
+
                     {/* Artistas */}
                     <Route path="/artistas" element={<Artistas />} />
                     <Route path="/artistas/nuevo" element={<ArtistaFormulario />} />
@@ -39,7 +45,6 @@ function App() {
                     <Route path="/cds/nuevo" element={<CdFormulario />} />
                     <Route path="/cds/:id" element={<CdDetalle />} />
                     <Route path="/cds/:id/editar" element={<CdFormulario />} />
-
                 </Route>
             </Route>
 

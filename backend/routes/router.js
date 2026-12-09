@@ -6,6 +6,7 @@ const artistsRouter = require('./artistsRouter');
 const genresRouter = require('./genresRouter');
 const cdsRouter = require('./cdsRouter');
 const clientRouter = require('./clientRouter');
+const saleRoutes = require('./SaleRouter');
 
 function routerAPI(app){
     const router = express.Router();
@@ -20,7 +21,8 @@ function routerAPI(app){
 
     router.use('/genres', auth, genresRouter);
     router.use('/cds', auth, cdsRouter);
-    app.use('/api/clients', clientRouter);
+    router.use('/api/clients', clientRouter);
+    router.use('/sales', saleRoutes);
 }
 
 module.exports = routerAPI;
