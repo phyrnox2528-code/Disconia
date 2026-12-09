@@ -1,7 +1,8 @@
-const Sale = require('../models/Sale');
+const Sale = require('../models/Sales');
 const Client = require('../models/Client');
 const CD = require('../models/CDs');
 const HttpError = require('../utils/httpError');
+const mongoose = require('mongoose');
 
 class SaleService {
 
@@ -9,7 +10,11 @@ class SaleService {
 
         return await Sale.find()
             .populate('client', 'name email phone')
-            .populate('details.cd', 'title')
+            .populate({
+                path: 'details.cd',
+                select: 'title',
+                model: CD
+            })
             .sort({ createdAt: -1 });
     }
 
@@ -17,7 +22,11 @@ class SaleService {
 
         const sale = await Sale.findById(id)
             .populate('client', 'name email phone')
-            .populate('details.cd', 'title');
+            .populate({
+                path: 'details.cd',
+                select: 'title',
+                model: CD
+            });
 
         if (!sale) {
             throw new HttpError(404, 'Venta no encontrada');
@@ -105,31 +114,68 @@ class SaleService {
         };
     }
 
-    async create(data) {
+    async create(data, seedKey = undefined) {
 
-        const client = await Client.findById(data.client);
+    let sale;
 
-        if (!client) {
-            throw new HttpError(404, 'Cliente no encontrado');
+    await mongoose.connection.transaction(
+        async session => {
+
+            if (seedKey) {
+
+                const existing = await Sale.findOne({
+                    seedKey
+                }).session(session);
+
+                if (existing) {
+                    sale = existing;
+                    return;
+                }
+            }
+
+            const client = await Client.findById(
+                data.client
+            ).session(session);
+
+            if (!client) {
+
+                throw new HttpError(
+                    404,
+                    'Cliente no encontrado'
+                );
+            }
+
+            const result = await this.calculateDetails(
+                data.details,
+                session
+            );
+
+            await this.reserveStock(
+                result.details,
+                session
+            );
+
+            const newSale = new Sale({
+
+                client: client._id,
+
+                details: result.details,
+
+                total: result.total,
+
+                status: 'pendiente',
+
+                notes: data.notes,
+
+                seedKey
+            });
+
+            sale = await newSale.save({ session });
         }
+    );
 
-        const result = await this.calculateDetails(
-            data.details
-        );
-
-        return await Sale.create({
-
-            client: client._id,
-
-            details: result.details,
-
-            total: result.total,
-
-            status: 'pendiente',
-
-            notes: data.notes
-        });
-    }
+    return sale;
+}
 
     async update(id, data) {
 
@@ -169,6 +215,36 @@ class SaleService {
         }
 
         return sale;
+    }
+
+    async reserveStock(details, session) {
+
+        for (const item of details) {
+            const cd = await CD.findOneAndUpdate(
+                {
+                    _id: item.cd,
+                    stock: {
+                        $gte: item.quantity
+                    }
+                },
+                {
+                    $inc: {
+                        stock: -item.quantity
+                    }
+                },
+                {
+                    new: true,
+                    session
+                }
+            );
+
+            if (!cd) {
+                throw new HttpError(
+                    409,
+                    'Existencias insuficientes para completar la venta'
+                );
+            }
+        }
     }
 }
 
