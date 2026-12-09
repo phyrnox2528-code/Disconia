@@ -1,6 +1,6 @@
 const Sale = require('../models/Sales');
 const Client = require('../models/Client');
-const CD = require('../models/CDs');
+const CD = require('../models/Cds');
 const HttpError = require('../utils/httpError');
 const mongoose = require('mongoose');
 

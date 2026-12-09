@@ -1,4 +1,4 @@
-const Client = require('../models/clientModel');
+const Client = require('../models/Client');
 
 const clients = [
     {
