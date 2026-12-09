@@ -5,27 +5,48 @@ import Panel from './pages/Panel'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import NoEncontrada from './pages/NoEncontrada'
+import Artistas, { ArtistaFormulario } from './pages/Artistas'
+import Generos, { GeneroFormulario } from './pages/Generos'
+import Cds from './pages/Cds'
+import CdFormulario from './pages/CdFormulario'
+import CdDetalle from './pages/CdDetalle'
 import './App.css'
 
 // junta las páginas públicas y las privadas del panel
 function App() {
-  return (
-    <Routes>
-      {/* públicas */}
-      <Route path="/login" element={<Login />} />
-      <Route path="/registro" element={<Register />} />
+    return (
+        <Routes>
+            {/* públicas */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/registro" element={<Register />} />
 
       {/* privadas: sin sesión redirigen a /login */}
-      <Route element={<ProtectedRoute />}>
-        <Route element={<PanelLayout />}>
-          <Route path="/" element={<Panel />} />
-          {/* aquí se irán agregando: /cds, /cds/:id, /cds/nuevo, /artistas, /generos, /clientes, /ventas */}
-        </Route>
-      </Route>
+            <Route element={<ProtectedRoute />}>
+                <Route element={<PanelLayout />}>
+                    <Route path="/" element={<Panel />} />
+                    {/* Artistas */}
+                    <Route path="/artistas" element={<Artistas />} />
+                    <Route path="/artistas/nuevo" element={<ArtistaFormulario />} />
+                    <Route path="/artistas/:id/editar" element={<ArtistaFormulario />} />
 
-      <Route path="*" element={<NoEncontrada />} />
-    </Routes>
-  )
+                    {/* Géneros */}
+                    <Route path="/generos" element={<Generos />} />
+                    <Route path="/generos/nuevo" element={<GeneroFormulario />} />
+                    <Route path="/generos/:id/editar" element={<GeneroFormulario />} />
+
+                    {/* CDs */}
+                    <Route path="/cds" element={<Cds />} />
+                    <Route path="/cds/nuevo" element={<CdFormulario />} />
+                    <Route path="/cds/:id" element={<CdDetalle />} />
+                    <Route path="/cds/:id/editar" element={<CdFormulario />} />
+
+                </Route>
+            </Route>
+
+            {/* Página no encontrada */}
+            <Route path="*" element={<NoEncontrada />} />
+        </Routes>
+    )
 }
 
 export default App
