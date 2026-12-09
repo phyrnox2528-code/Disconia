@@ -9,7 +9,6 @@ import Artistas, { ArtistaFormulario } from './pages/Artistas'
 import Generos, { GeneroFormulario } from './pages/Generos'
 import Cds from './pages/Cds'
 import CdFormulario from './pages/CdFormulario'
-import CdDetalle from './pages/CdDetalle'
 import './App.css'
 
 // junta las páginas públicas y las privadas del panel
@@ -37,7 +36,6 @@ function App() {
                     {/* CDs */}
                     <Route path="/cds" element={<Cds />} />
                     <Route path="/cds/nuevo" element={<CdFormulario />} />
-                    <Route path="/cds/:id" element={<CdDetalle />} />
                     <Route path="/cds/:id/editar" element={<CdFormulario />} />
 
                 </Route>
