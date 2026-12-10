@@ -1,12 +1,12 @@
 import { Outlet } from 'react-router-dom'
 import SideBar from './SideBar'
+import '../styles/layout.css'
 
-// arma la estructura del panel: menú lateral y contenido
-function PanelLayout() {
+function PanelLayout({ user, logout }) {
   return (
-    <div className="app">
-      <SideBar />
-      <main className="contenido-principal">
+    <div className="app-layout">
+      <SideBar user={user} logout={logout} />
+      <main className="app-content">
         <Outlet />
       </main>
     </div>

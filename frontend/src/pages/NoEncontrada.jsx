@@ -1,13 +1,33 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom';
 
-// avisa cuando una página no existe
-function NoEncontrada() {
-  return (
-    <main className="contenido-principal">
-      <h1>Error 404</h1>
-      <p>Esta página no existe.</p>
-      <Link to="/">Volver al inicio</Link>
-    </main>
-  )
+import '../styles/notFound.css';
+
+export default function NotFound({ user }) {
+
+    return (
+
+        <main className="not-found">
+
+            <h1>404</h1>
+
+            <h2>Página no encontrada</h2>
+
+            <p>
+                La página que estás buscando no existe
+                o fue eliminada.
+            </p>
+
+            <Link
+                className="not-found-button"
+                to={user ? '/' : '/login'}
+            >
+
+                {user
+                    ? 'Volver al dashboard'
+                    : 'Iniciar sesión'}
+
+            </Link>
+
+        </main>
+    );
 }
-export default NoEncontrada

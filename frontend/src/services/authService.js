@@ -2,7 +2,13 @@ import { solicitar } from './api'
 
 // adapta los datos del usuario que manda la api
 function adaptarUsuario(usuario) {
-  return { id: usuario.id, nombre: usuario.name, correo: usuario.email, rol: usuario.role }
+  return {
+    id: usuario.id,
+    nombre: usuario.name,
+    correo: usuario.email,
+    rol: usuario.role,
+    role: usuario.role
+  }
 }
 
 // adapta la respuesta de registro e inicio de sesión
