@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
 import PanelLayout from './components/PanelLayout'
-import Panel from './pages/Panel'
+import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import NoEncontrada from './pages/NoEncontrada'
@@ -29,7 +29,10 @@ function App() {
             {/* privadas: sin sesión redirigen a /login */}
             <Route element={<ProtectedRoute />}>
                 <Route element={<PanelLayout />}>
-                    <Route path="/" element={<Panel />} />
+                    <Route
+                        path="/"
+                        element={<Dashboard user={usuario} />}
+                    />
                     <Route path="/clientes" element={<Clients user={usuario} />} />
                     <Route path="/ventas" element={<Sales user={usuario} />} />
                     <Route path="/usuarios" element={<Users user={usuario} />} />

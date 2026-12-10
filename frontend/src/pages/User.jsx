@@ -7,7 +7,7 @@ import {
     deleteUser
 } from '../services/userServices';
 
-import '../../styles/admin.css';
+import '../styles/admin.css';
 
 const initialForm = {
     name: '',
