@@ -1,0 +1,117 @@
+/* Pantallas de acceso y registro */
+
+.pagina-acceso {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: #e8f1f5;
+}
+
+.tarjeta-acceso {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    background: white;
+    border: 1px solid #cbdce5;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.tarjeta-acceso .logo {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #032038;
+    margin-bottom: 24px;
+}
+
+.tarjeta-acceso .logo span {
+    color: #609fc5;
+}
+
+.tarjeta-acceso h1 {
+    text-align: center;
+    font-size: 24px;
+    color: #032038;
+    margin: 0 0 28px;
+}
+
+/* Formulario */
+
+.tarjeta-acceso form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.tarjeta-acceso label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #032038;
+}
+
+.tarjeta-acceso input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbdce5;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.tarjeta-acceso input:focus-visible {
+    outline: 2px solid #104a76;
+    outline-offset: 1px;
+}
+
+.tarjeta-acceso input[aria-invalid="true"] {
+    border-color: #a82828;
+}
+
+/* Botón */
+
+.tarjeta-acceso button,
+.tarjeta-acceso button:hover:not(:disabled) {
+    width: 100%;
+    padding: 12px;
+    background: #104a76;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.tarjeta-acceso button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* Enlace de acceso y registro */
+
+.tarjeta-acceso .texto-suave {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 24px;
+}
+
+.tarjeta-acceso a {
+    color: #104a76;
+    font-weight: 600;
+}
+
+/* Diseño responsive */
+
+@media (max-width: 480px) {
+    .pagina-acceso {
+        padding: 16px;
+    }
+
+    .tarjeta-acceso {
+        padding: 24px;
+    }
+}

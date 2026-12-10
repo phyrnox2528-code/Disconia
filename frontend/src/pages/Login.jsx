@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import CampoFormulario from '../components/CampoFormulario'
 import useAuth from '../hooks/useAuth'
 import { validarLogin } from '../utils/validaciones'
+import '../auth.css'
 
 // arma la página para iniciar sesión
 function Login() {

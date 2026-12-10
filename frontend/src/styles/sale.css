@@ -1,215 +1,148 @@
 .sales-page {
+    --catalogo-azul: #104a76;
+    --catalogo-oscuro: #032038;
+    --catalogo-borde: #cbdce5;
     width: 100%;
-    padding: 25px;
-    box-sizing: border-box;
+    min-width: 0;
 }
 
-.sale-panel {
-    background: white;
-    color: #1e293b;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #00000015;
+.sales-header {
+    margin-bottom: 0;
 }
 
-.sale-panel h2 {
-    margin-top: 0;
+.sales-header .boton-primario {
+    border: 1px solid var(--catalogo-azul);
+    cursor: pointer;
 }
 
-.sales-page label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
+.sales-list {
+    overflow: hidden;
 }
 
-.sales-page select,
-.sales-page input,
-.sales-page textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px;
-    border: 1px solid #d1d5db;
+.sales-page .tabla-datos {
+    min-width: 760px;
+}
+
+.sales-page .sale-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid var(--catalogo-borde);
     border-radius: 6px;
-    margin-bottom: 15px;
+    color: var(--catalogo-oscuro);
+    font-size: 13px;
+    white-space: nowrap;
 }
 
-.sales-page textarea {
-    min-height: 80px;
+.sales-page .catalogo-modal {
+    width: calc(100% - 32px);
+    max-width: 900px;
+    max-height: calc(100dvh - 32px);
+    box-shadow: none;
+}
+
+.sales-page .catalogo-modal-cuerpo {
+    overflow-wrap: anywhere;
+}
+
+.sales-page .catalogo-modal .sale-form,
+.sales-page .catalogo-modal .sale-notes-form {
+    display: grid;
+    gap: 18px;
+}
+
+.sales-page .sale-form textarea,
+.sales-page .sale-notes-form textarea {
+    width: 100%;
+    min-height: 96px;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid var(--catalogo-borde);
+    border-radius: 8px;
+    box-sizing: border-box;
+    background: white;
+    color: var(--catalogo-oscuro);
+    font: inherit;
     resize: vertical;
+}
+
+.sales-page .sale-form select,
+.sales-page .sale-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid var(--catalogo-borde);
+    border-radius: 8px;
+    box-sizing: border-box;
+    background: white;
+    color: var(--catalogo-oscuro);
+    font-size: 14px;
+}
+
+.sales-page .sale-form select:focus-visible,
+.sales-page .sale-form input:focus-visible,
+.sales-page .sale-form textarea:focus-visible,
+.sales-page .sale-notes-form textarea:focus-visible {
+    outline: 2px solid #83bfdf;
+    outline-offset: 1px;
 }
 
 .sale-product-form {
     display: grid;
-    grid-template-columns: 2fr 1fr auto;
-    align-items: center;
-    gap: 15px;
-}
-
-.sales-page button {
-    background: #2563eb;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.sales-page button:hover {
-    opacity: 0.85;
-}
-
-.sales-page button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.sale-table-container {
-    width: 100%;
-    overflow-x: auto;
-    margin-bottom: 15px;
-}
-
-.sale-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 650px;
-}
-
-.sale-table th,
-.sale-table td {
-    padding: 12px;
-    border-bottom: 1px solid #e5e7eb;
-    text-align: left;
-}
-
-.sale-table th {
-    background: #f1f5f9;
-}
-
-.sale-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.sale-total {
-    text-align: right;
-    font-size: 25px;
-    font-weight: bold;
-    color: #15803d;
-    margin: 20px 0;
-}
-
-.sales-page .sale-danger {
-    background: #dc2626;
-}
-
-.sales-page .sale-delivered {
-    background: #16a34a;
-}
-
-.sale-status {
-    padding: 6px 10px;
-    border-radius: 15px;
-    font-weight: bold;
-    font-size: 12px;
-}
-
-.sale-status.pendiente {
-    color: #92400e;
-    background: #fef3c7;
-}
-
-.sale-status.entregado {
-    color: #166534;
-    background: #dcfce7;
-}
-
-.sale-status.cancelado {
-    color: #991b1b;
-    background: #fee2e2;
-}
-
-.sale-error {
-    color: #991b1b;
-    background: #fee2e2;
-    padding: 15px;
-    border-radius: 8px;
-}
-
-.sale-success {
-    color: #166534;
-    background: #dcfce7;
-    padding: 15px;
-    border-radius: 8px;
-}
-
-.sale-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgb(15 23 42 / 55%);
-}
-
-.sale-modal {
-    width: min(760px, 100%);
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: 24px;
-    border-radius: 12px;
-    background: #ffffff;
-    color: #1e293b;
-    box-shadow: 0 16px 48px #00000040;
-}
-
-.sale-modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 2fr) minmax(120px, 1fr) auto;
+    align-items: end;
     gap: 16px;
 }
 
-.sale-modal-header h2 {
-    margin-top: 0;
+.sale-product-form > button {
+    min-height: 42px;
+    padding: 10px 16px;
+    white-space: nowrap;
 }
 
-.sales-page .sale-modal-close {
-    flex: 0 0 auto;
-    padding: 4px 10px;
-    background: transparent;
-    color: #475569;
-    font-size: 28px;
-    line-height: 1;
+.sales-page .sale-detail-table {
+    min-width: 620px;
 }
 
-.sale-modal-total {
+.sales-page .sale-total,
+.sales-page .sale-modal-total {
+    margin: 0;
+    color: var(--catalogo-oscuro);
+    font-size: 18px;
+    font-weight: 600;
     text-align: right;
 }
 
-@media (max-width: 768px) {
+.sales-page .sale-details p {
+    margin: 0 0 14px;
+}
 
-    .sales-page {
-        padding: 12px;
-    }
+.sales-page .sale-notes-form .acciones-formulario,
+.sales-page .sale-form .acciones-formulario {
+    margin-top: 0;
+}
 
-    .sale-panel {
-        padding: 15px;
+@media (max-width: 700px) {
+    .sales-page .catalogo-modal {
+        width: calc(100% - 24px);
+        max-height: calc(100dvh - 24px);
     }
 
     .sale-product-form {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
     }
 
-    .sale-total {
-        font-size: 20px;
+    .sale-product-form > button {
+        width: 100%;
     }
 
-    .sale-modal {
-        padding: 16px;
+    .sales-page .catalogo-modal .acciones-formulario button {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .sales-page .sale-total,
+    .sales-page .sale-modal-total {
+        text-align: left;
     }
 }
