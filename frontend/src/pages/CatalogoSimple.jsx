@@ -1,12 +1,14 @@
-
+import '../catalogo.css'
 import { useState, useCallback } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import useAuth from '../hooks/useAuth'
 import usePeticion from '../hooks/usePeticion'
+import useEliminacion from '../hooks/useEliminacion'
 import TablaDatos from '../components/TablaDatos'
 import EstadoPeticion from '../components/EstadoPeticion'
 import FormularioCatalogo from '../components/FormularioCatalogo'
 import ConfirmarEliminacion from '../components/ConfirmarEliminacion'
+import ModalCatalogo from '../components/ModalCatalogo'
 
 // Listado reutilizable del catálogo
 export function ListadoCatalogo({
@@ -15,36 +17,28 @@ export function ListadoCatalogo({
     ruta,
     columnas,
     obtenerTodos,
-    eliminar
+    eliminar,
+    formulario,
+    mostrarFormulario = false
 }) {
     const { usuario } = useAuth()
-    const { datos, cargando, error, reintentar } = usePeticion(obtenerTodos)
+    const { id } = useParams()
 
-    const [seleccionado, setSeleccionado] = useState(null)
-    const [eliminando, setEliminando] = useState(false)
-    const [errorEliminar, setErrorEliminar] = useState('')
+    const {
+        datos,
+        cargando,
+        error,
+        reintentar
+    } = usePeticion(obtenerTodos)
 
-    // Solicitar confirmación
-    function solicitarEliminacion(registro) {
-        setErrorEliminar('')
-        setSeleccionado(registro)
-    }
-
-    // Eliminar el registro seleccionado
-    async function confirmarEliminacion() {
-        setEliminando(true)
-        setErrorEliminar('')
-
-        try {
-            await eliminar(seleccionado.id)
-            setSeleccionado(null)
-            reintentar()
-        } catch (err) {
-            setErrorEliminar(err.message)
-        } finally {
-            setEliminando(false)
-        }
-    }
+    const {
+        seleccionado,
+        eliminando,
+        errorEliminar,
+        solicitarEliminacion,
+        cancelarEliminacion,
+        confirmarEliminacion
+    } = useEliminacion(eliminar, reintentar)
 
     const columnasTabla = [
         ...columnas,
@@ -53,6 +47,7 @@ export function ListadoCatalogo({
             titulo: 'Acciones',
             render: registro => (
                 <div className="acciones-tabla">
+
                     <Link to={`${ruta}/${registro.id}/editar`}>
                         Editar
                     </Link>
@@ -66,14 +61,17 @@ export function ListadoCatalogo({
                             Eliminar
                         </button>
                     )}
+
                 </div>
             )
         }
     ]
 
     return (
-        <section>
+        <section className="catalogo-vista">
+
             <div className="encabezado-catalogo">
+
                 <h1>{titulo}</h1>
 
                 <Link
@@ -82,6 +80,7 @@ export function ListadoCatalogo({
                 >
                     Nuevo {singular}
                 </Link>
+
             </div>
 
             <EstadoPeticion
@@ -91,16 +90,30 @@ export function ListadoCatalogo({
             />
 
             {!cargando && !error && datos && (
-                datos.length > 0 ? (
-                    <TablaDatos
-                        columnas={columnasTabla}
-                        datos={datos}
-                    />
-                ) : (
-                    <p className="mensaje">
-                        No hay registros disponibles.
-                    </p>
-                )
+                <div className="tarjeta-catalogo">
+
+                    <div className="encabezado-tabla">
+
+                        <h2>{titulo} registrados</h2>
+
+                        <span className="contador-registros">
+                            {datos.length} {datos.length === 1 ? 'registro' : 'registros'}
+                        </span>
+
+                    </div>
+
+                    {datos.length > 0 ? (
+                        <TablaDatos
+                            columnas={columnasTabla}
+                            datos={datos}
+                        />
+                    ) : (
+                        <p className="catalogo-vacio">
+                            No hay registros disponibles.
+                        </p>
+                    )}
+
+                </div>
             )}
 
             {seleccionado && (
@@ -109,14 +122,25 @@ export function ListadoCatalogo({
                     eliminando={eliminando}
                     error={errorEliminar}
                     onConfirmar={confirmarEliminacion}
-                    onCancelar={() => setSeleccionado(null)}
+                    onCancelar={cancelarEliminacion}
                 />
             )}
+
+            {mostrarFormulario && formulario && (
+                <EdicionCatalogo
+                    key={id || 'nuevo'}
+                    {...formulario}
+                    singular={singular}
+                    ruta={ruta}
+                    onGuardado={reintentar}
+                />
+            )}
+
         </section>
     )
 }
 
-// Formulario para crear o editar registros
+// Modal para registrar o editar
 export function EdicionCatalogo({
     singular,
     ruta,
@@ -125,61 +149,99 @@ export function EdicionCatalogo({
     obtenerUno,
     crear,
     actualizar,
-    validar
+    validar,
+    onGuardado
 }) {
     const { id } = useParams()
+    const navigate = useNavigate()
+    const [enviando, setEnviando] = useState(false)
 
     const peticion = useCallback(
         () => id ? obtenerUno(id) : Promise.resolve(null),
         [id, obtenerUno]
     )
 
-    const { datos, cargando, error, reintentar } = usePeticion(peticion)
+    const {
+        datos,
+        cargando,
+        error,
+        reintentar
+    } = usePeticion(peticion)
 
-    if (cargando || error) {
-        return (
-            <EstadoPeticion
-                cargando={cargando}
-                error={error}
-                reintentar={reintentar}
-            />
-        )
+    // Cerrar el formulario
+    function cerrar() {
+        if (!enviando) {
+            navigate(ruta, { replace: true })
+        }
+    }
+
+    // Actualizar la tabla después de guardar
+    function guardado() {
+        onGuardado?.()
+        navigate(ruta, { replace: true })
     }
 
     return (
-        <EditorCatalogo
-            key={id || 'nuevo'}
-            id={id}
-            singular={singular}
-            ruta={ruta}
-            campos={campos}
-            iniciales={{ ...valoresIniciales, ...datos }}
-            crear={crear}
-            actualizar={actualizar}
-            validar={validar}
-        />
+        <ModalCatalogo
+            titulo={`${id ? 'Editar' : 'Nuevo'} ${singular}`}
+            bloqueado={enviando}
+            onCerrar={cerrar}
+        >
+
+            {cargando || error ? (
+                <>
+                    <EstadoPeticion
+                        cargando={cargando}
+                        error={error}
+                        reintentar={reintentar}
+                    />
+
+                    <div className="acciones-formulario">
+                        <button
+                            type="button"
+                            className="boton-secundario"
+                            onClick={cerrar}
+                        >
+                            Cancelar
+                        </button>
+                    </div>
+                </>
+            ) : (
+                <EditorCatalogo
+                    id={id}
+                    campos={campos}
+                    iniciales={{ ...valoresIniciales, ...datos }}
+                    crear={crear}
+                    actualizar={actualizar}
+                    validar={validar}
+                    enviando={enviando}
+                    setEnviando={setEnviando}
+                    onGuardado={guardado}
+                    onCancelar={cerrar}
+                />
+            )}
+
+        </ModalCatalogo>
     )
 }
 
 // Gestionar los datos del formulario
 function EditorCatalogo({
     id,
-    singular,
-    ruta,
     campos,
     iniciales,
     crear,
     actualizar,
-    validar
+    validar,
+    enviando,
+    setEnviando,
+    onGuardado,
+    onCancelar
 }) {
-    const navigate = useNavigate()
-
     const [datos, setDatos] = useState(iniciales)
     const [errores, setErrores] = useState({})
     const [errorApi, setErrorApi] = useState('')
-    const [enviando, setEnviando] = useState(false)
 
-    // Actualizar los campos
     function cambiar(evento) {
         const { name, value } = evento.target
 
@@ -197,6 +259,8 @@ function EditorCatalogo({
     // Validar y guardar los datos
     async function enviar(evento) {
         evento.preventDefault()
+
+        if (enviando) return
 
         const erroresFormulario = validar(datos)
 
@@ -216,7 +280,7 @@ function EditorCatalogo({
                 await crear(datos)
             }
 
-            navigate(ruta)
+            onGuardado()
 
         } catch (err) {
             setErrorApi(err.message)
@@ -226,22 +290,15 @@ function EditorCatalogo({
     }
 
     return (
-        <section>
-            <h1>
-                {id ? 'Editar' : 'Nuevo'} {singular}
-            </h1>
-
-            <FormularioCatalogo
-                campos={campos}
-                datos={datos}
-                errores={errores}
-                errorApi={errorApi}
-                enviando={enviando}
-                onCambiar={cambiar}
-                onEnviar={enviar}
-                onCancelar={() => navigate(ruta)}
-            />
-        </section>
+        <FormularioCatalogo
+            campos={campos}
+            datos={datos}
+            errores={errores}
+            errorApi={errorApi}
+            enviando={enviando}
+            onCambiar={cambiar}
+            onEnviar={enviar}
+            onCancelar={onCancelar}
+        />
     )
 }
-

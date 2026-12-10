@@ -1,26 +1,24 @@
-
+// Controlar las páginas del listado
 export default function Paginacion({
     pagina,
     totalPaginas,
     total,
     onCambiarPagina
 }) {
-
-    if (totalPaginas === 0) {
-        return null
-    }
+    if (totalPaginas <= 0) return null
 
     return (
-        <div className="paginacion">
+        <nav className="paginacion" aria-label="Paginación">
 
             <span className="paginacion-total">
-                Total de registros: {total}
+                Total: {total} registros
             </span>
 
             <div className="paginacion-controles">
 
                 <button
                     type="button"
+                    className="boton-secundario"
                     disabled={pagina <= 1}
                     onClick={() => onCambiarPagina(pagina - 1)}
                 >
@@ -33,6 +31,7 @@ export default function Paginacion({
 
                 <button
                     type="button"
+                    className="boton-secundario"
                     disabled={pagina >= totalPaginas}
                     onClick={() => onCambiarPagina(pagina + 1)}
                 >
@@ -41,6 +40,6 @@ export default function Paginacion({
 
             </div>
 
-        </div>
+        </nav>
     )
 }

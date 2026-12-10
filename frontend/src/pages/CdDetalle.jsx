@@ -1,30 +1,34 @@
-
+import '../catalogo.css'
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router-dom'
-
 import usePeticion from '../hooks/usePeticion'
 import EstadoPeticion from '../components/EstadoPeticion'
 import { obtenerCd } from '../services/cdsService'
 
 export default function CdDetalle() {
-
     const { id } = useParams()
 
-    // Consultar el CD seleccionado
-    const peticion = useCallback(() => {
-        return obtenerCd(id)
-    }, [id])
+    // Consultar el CD por su identificador
+    const peticion = useCallback(
+        () => obtenerCd(id),
+        [id]
+    )
 
-    const { datos: cd, cargando, error, reintentar } = usePeticion(peticion)
+    const {
+        datos: cd,
+        cargando,
+        error,
+        reintentar
+    } = usePeticion(peticion)
 
     return (
-        <section>
+        <section className="catalogo-vista">
 
             <div className="encabezado-catalogo">
                 <h1>Detalle del CD</h1>
 
-                <Link className="boton-secundario" to="/cds">
-                    Volver al inventario
+                <Link className="boton-primario" to="/cds">
+                    Regresar
                 </Link>
             </div>
 
@@ -35,71 +39,29 @@ export default function CdDetalle() {
             />
 
             {!cargando && !error && cd && (
+                <div className="tarjeta-catalogo">
 
-                <div className="detalle-cd">
-
-                    <div className="portada-cd">
-
-                        {cd.portada ? (
-                            <img
-                                src={cd.portada}
-                                alt={`Portada de ${cd.titulo}`}
-                            />
-                        ) : (
-                            <div className="sin-portada">
-                                Sin portada disponible
-                            </div>
-                        )}
-
-                    </div>
-
-                    <div className="informacion-cd">
+                    <div className="catalogo-modal-cuerpo">
 
                         <h2>{cd.titulo}</h2>
 
-                        <p>
-                            <strong>Artista:</strong>
-                            {' '}{cd.artista?.nombre || 'Sin artista'}
-                        </p>
+                        <p>Artista: {cd.artista?.nombre}</p>
 
-                        <p>
-                            <strong>Género:</strong>
-                            {' '}{cd.genero?.nombre || 'Sin género'}
-                        </p>
+                        <p>Género: {cd.genero?.nombre}</p>
 
-                        <p>
-                            <strong>Año de lanzamiento:</strong>
-                            {' '}{cd.anio}
-                        </p>
+                        <p>Año: {cd.anio}</p>
 
-                        <p>
-                            <strong>Precio:</strong>
-                            {' '}${Number(cd.precio).toFixed(2)} MXN
-                        </p>
+                        <p>Precio: ${Number(cd.precio).toFixed(2)}</p>
 
-                        <p>
-                            <strong>Existencias:</strong>
-                            {' '}{cd.stock}
-                        </p>
+                        <p>Existencias: {cd.stock}</p>
 
-                        <p>
-                            <strong>Disponibilidad:</strong>
-                            {' '}
-                            <span className={cd.stock > 0 ? 'stock-disponible' : 'stock-agotado'}>
-                                {cd.stock > 0 ? 'Disponible' : 'Agotado'}
-                            </span>
-                        </p>
-
-                        <div className="acciones-formulario">
-
-                            <Link
-                                className="boton-primario"
-                                to={`/cds/${cd.id}/editar`}
-                            >
-                                Editar CD
-                            </Link>
-
-                        </div>
+                        {cd.portada && (
+                            <img
+                                src={cd.portada}
+                                alt={cd.titulo}
+                                width="150"
+                            />
+                        )}
 
                     </div>
 

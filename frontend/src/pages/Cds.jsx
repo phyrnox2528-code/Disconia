@@ -1,9 +1,10 @@
-
+import '../catalogo.css'
 import { useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 
 import useAuth from '../hooks/useAuth'
 import usePeticion from '../hooks/usePeticion'
+import useEliminacion from '../hooks/useEliminacion'
 
 import TablaDatos from '../components/TablaDatos'
 import Paginacion from '../components/Paginacion'
@@ -14,7 +15,6 @@ import { obtenerCds, eliminarCd } from '../services/cdsService'
 import { obtenerArtistas } from '../services/artistsService'
 import { obtenerGeneros } from '../services/genresService'
 
-// Valores iniciales de los filtros
 const filtrosIniciales = {
     search: '',
     artist: '',
@@ -26,32 +26,50 @@ const filtrosIniciales = {
 }
 
 export default function Cds() {
-
     const { usuario } = useAuth()
 
     const [filtros, setFiltros] = useState(filtrosIniciales)
     const [pagina, setPagina] = useState(1)
 
-    const [seleccionado, setSeleccionado] = useState(null)
-    const [eliminando, setEliminando] = useState(false)
-    const [errorEliminar, setErrorEliminar] = useState('')
-
-    // Consultar artistas y géneros para los filtros
     const artistas = usePeticion(obtenerArtistas)
     const generos = usePeticion(obtenerGeneros)
 
-    // Consultar CDs utilizando los filtros
-    const peticion = useCallback(() => {
-        return obtenerCds({
+    // Consultar los CDs con filtros y paginación
+    const peticion = useCallback(
+        () => obtenerCds({
             ...filtros,
             page: pagina,
             limit: 10
-        })
-    }, [filtros, pagina])
+        }),
+        [filtros, pagina]
+    )
 
-    const { datos, cargando, error, reintentar } = usePeticion(peticion)
+    const {
+        datos,
+        cargando,
+        error,
+        reintentar
+    } = usePeticion(peticion)
 
-    // Actualizar un filtro
+    // Actualizar la tabla después de eliminar
+    function actualizarListado() {
+        if (datos?.data.length === 1 && pagina > 1) {
+            setPagina(anterior => anterior - 1)
+        } else {
+            reintentar()
+        }
+    }
+
+    const {
+        seleccionado,
+        eliminando,
+        errorEliminar,
+        solicitarEliminacion,
+        cancelarEliminacion,
+        confirmarEliminacion
+    } = useEliminacion(eliminarCd, actualizarListado)
+
+    // Actualizar los filtros
     function cambiarFiltro(evento) {
         const { name, value } = evento.target
 
@@ -63,42 +81,11 @@ export default function Cds() {
         setPagina(1)
     }
 
-    // Restablecer los filtros
     function limpiarFiltros() {
         setFiltros(filtrosIniciales)
         setPagina(1)
     }
 
-    // Solicitar confirmación para eliminar
-    function solicitarEliminacion(cd) {
-        setSeleccionado(cd)
-        setErrorEliminar('')
-    }
-
-    // Eliminar el CD seleccionado
-    async function confirmarEliminacion() {
-        setEliminando(true)
-        setErrorEliminar('')
-
-        try {
-            await eliminarCd(seleccionado.id)
-
-            setSeleccionado(null)
-
-            if (datos?.data.length === 1 && pagina > 1) {
-                setPagina(anterior => anterior - 1)
-            } else {
-                reintentar()
-            }
-
-        } catch (err) {
-            setErrorEliminar(err.message)
-        } finally {
-            setEliminando(false)
-        }
-    }
-
-    // Columnas de la tabla
     const columnas = [
         {
             clave: 'titulo',
@@ -125,12 +112,7 @@ export default function Cds() {
         },
         {
             clave: 'stock',
-            titulo: 'Existencias',
-            render: cd => (
-                <span className={cd.stock === 0 ? 'stock-agotado' : 'stock-disponible'}>
-                    {cd.stock === 0 ? 'Agotado' : cd.stock}
-                </span>
-            )
+            titulo: 'Existencias'
         },
         {
             clave: 'acciones',
@@ -139,12 +121,12 @@ export default function Cds() {
                 <div className="acciones-tabla">
 
                     <Link to={`/cds/${cd.id}`}>
-                        Detalles
-                    </Link>
+    Ver
+</Link>
 
-                    <Link to={`/cds/${cd.id}/editar`}>
-                        Editar
-                    </Link>
+<Link to={`/cds/${cd.id}/editar`}>
+    Editar
+</Link>
 
                     {usuario?.rol === 'admin' && (
                         <button
@@ -162,20 +144,26 @@ export default function Cds() {
     ]
 
     return (
-        <section>
+        <section className="catalogo-vista catalogo-inventario">
 
             <div className="encabezado-catalogo">
+
                 <h1>Inventario de CDs</h1>
 
-                <Link className="boton-primario" to="/cds/nuevo">
+                <Link
+                    className="boton-primario"
+                    to="/cds/nuevo"
+                >
                     Nuevo CD
                 </Link>
+
             </div>
 
             <div className="filtros-catalogo">
 
                 <label>
                     Buscar por título
+
                     <input
                         type="search"
                         name="search"
@@ -187,6 +175,7 @@ export default function Cds() {
 
                 <label>
                     Artista
+
                     <select
                         name="artist"
                         value={filtros.artist}
@@ -200,11 +189,13 @@ export default function Cds() {
                                 {artista.nombre}
                             </option>
                         ))}
+
                     </select>
                 </label>
 
                 <label>
                     Género
+
                     <select
                         name="genre"
                         value={filtros.genre}
@@ -218,11 +209,13 @@ export default function Cds() {
                                 {genero.nombre}
                             </option>
                         ))}
+
                     </select>
                 </label>
 
                 <label>
                     Año
+
                     <input
                         type="number"
                         name="year"
@@ -236,6 +229,7 @@ export default function Cds() {
 
                 <label>
                     Precio mínimo
+
                     <input
                         type="number"
                         name="minPrice"
@@ -243,11 +237,13 @@ export default function Cds() {
                         step="0.01"
                         value={filtros.minPrice}
                         onChange={cambiarFiltro}
+                        placeholder="$0.00"
                     />
                 </label>
 
                 <label>
                     Precio máximo
+
                     <input
                         type="number"
                         name="maxPrice"
@@ -255,11 +251,13 @@ export default function Cds() {
                         step="0.01"
                         value={filtros.maxPrice}
                         onChange={cambiarFiltro}
+                        placeholder="$0.00"
                     />
                 </label>
 
                 <label>
                     Disponibilidad
+
                     <select
                         name="inStock"
                         value={filtros.inStock}
@@ -300,25 +298,39 @@ export default function Cds() {
             />
 
             {!cargando && !error && datos && (
-                datos.data.length > 0 ? (
-                    <>
-                        <TablaDatos
-                            columnas={columnas}
-                            datos={datos.data}
-                        />
+                <div className="tarjeta-catalogo">
 
-                        <Paginacion
-                            pagina={datos.page}
-                            totalPaginas={datos.totalPages}
-                            total={datos.total}
-                            onCambiarPagina={setPagina}
-                        />
-                    </>
-                ) : (
-                    <p className="mensaje">
-                        No se encontraron CDs.
-                    </p>
-                )
+                    <div className="encabezado-tabla">
+
+                        <h2>CDs registrados</h2>
+
+                        <span className="contador-registros">
+                            {datos.total} {datos.total === 1 ? 'registro' : 'registros'}
+                        </span>
+
+                    </div>
+
+                    {datos.data.length > 0 ? (
+                        <>
+                            <TablaDatos
+                                columnas={columnas}
+                                datos={datos.data}
+                            />
+
+                            <Paginacion
+                                pagina={datos.page}
+                                totalPaginas={datos.totalPages}
+                                total={datos.total}
+                                onCambiarPagina={setPagina}
+                            />
+                        </>
+                    ) : (
+                        <p className="catalogo-vacio">
+                            No se encontraron CDs.
+                        </p>
+                    )}
+
+                </div>
             )}
 
             {seleccionado && (
@@ -327,7 +339,7 @@ export default function Cds() {
                     eliminando={eliminando}
                     error={errorEliminar}
                     onConfirmar={confirmarEliminacion}
-                    onCancelar={() => setSeleccionado(null)}
+                    onCancelar={cancelarEliminacion}
                 />
             )}
 

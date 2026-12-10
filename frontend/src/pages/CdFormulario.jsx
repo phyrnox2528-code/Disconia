@@ -1,10 +1,10 @@
-
 import { useState, useCallback } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 
 import usePeticion from '../hooks/usePeticion'
 import CampoFormulario from '../components/CampoFormulario'
 import EstadoPeticion from '../components/EstadoPeticion'
+import ModalCd from '../components/ModalCd'
 
 import { obtenerCd, crearCd, actualizarCd } from '../services/cdsService'
 import { obtenerArtistas } from '../services/artistsService'
@@ -12,7 +12,7 @@ import { obtenerGeneros } from '../services/genresService'
 
 import { validarCd } from '../utils/catalogoValidaciones'
 
-// Valores iniciales del formulario
+// Valores iniciales
 const valoresIniciales = {
     titulo: '',
     anio: '',
@@ -30,8 +30,11 @@ export default function CdFormulario() {
     return <CargaFormulario key={id || 'nuevo'} id={id} />
 }
 
-// Cargar los datos necesarios
+// Cargar los datos del formulario
 function CargaFormulario({ id }) {
+
+    const navigate = useNavigate()
+    const [enviando, setEnviando] = useState(false)
 
     const peticion = useCallback(async () => {
 
@@ -52,30 +55,55 @@ function CargaFormulario({ id }) {
         reintentar
     } = usePeticion(peticion)
 
-    if (cargando || error) {
-        return (
+    const contenido = cargando || error ? (
+        <>
             <EstadoPeticion
                 cargando={cargando}
                 error={error}
                 reintentar={reintentar}
             />
-        )
-    }
 
-    if (!datos) return null
-
-    return (
+            <div className="acciones-formulario">
+                <button
+                    type="button"
+                    className="boton-secundario"
+                    onClick={() => navigate('/cds')}
+                >
+                    Cancelar
+                </button>
+            </div>
+        </>
+    ) : datos && (
         <EditorCd
             id={id}
             artistas={datos.artistas}
             generos={datos.generos}
             cd={datos.cd}
+            enviando={enviando}
+            setEnviando={setEnviando}
         />
     )
+
+    // Mostrar modal cuando se edita
+    return (
+    <ModalCd
+        titulo={id ? 'Editar CD' : 'Nuevo CD'}
+        bloqueado={enviando}
+    >
+        {contenido}
+    </ModalCd>
+)
 }
 
 // Gestionar el formulario
-function EditorCd({ id, artistas, generos, cd }) {
+function EditorCd({
+    id,
+    artistas,
+    generos,
+    cd,
+    enviando,
+    setEnviando
+}) {
 
     const navigate = useNavigate()
 
@@ -93,7 +121,6 @@ function EditorCd({ id, artistas, generos, cd }) {
 
     const [errores, setErrores] = useState({})
     const [errorApi, setErrorApi] = useState('')
-    const [enviando, setEnviando] = useState(false)
 
     // Actualizar los campos
     function cambiar(evento) {
@@ -114,6 +141,8 @@ function EditorCd({ id, artistas, generos, cd }) {
     async function enviar(evento) {
         evento.preventDefault()
 
+        if (enviando) return
+
         const datosLimpios = {
             ...datos,
             titulo: datos.titulo.trim(),
@@ -132,15 +161,13 @@ function EditorCd({ id, artistas, generos, cd }) {
         setEnviando(true)
 
         try {
-            let resultado
-
             if (id) {
-                resultado = await actualizarCd(id, datosLimpios)
-            } else {
-                resultado = await crearCd(datosLimpios)
-            }
+    await actualizarCd(id, datosLimpios)
+} else {
+    await crearCd(datosLimpios)
+}
 
-            navigate(`/cds/${resultado.id}`)
+navigate('/cds', { replace: true })
 
         } catch (err) {
             setErrorApi(err.message)
@@ -151,8 +178,6 @@ function EditorCd({ id, artistas, generos, cd }) {
 
     return (
         <section>
-
-            <h1>{id ? 'Editar CD' : 'Nuevo CD'}</h1>
 
             <div className="formulario">
 
