@@ -9,6 +9,7 @@ const Genre = require('../models/Genres');
 const Cd = require('../models/Cds');
 const seedClients = require('./clientSeed');
 const seedSales = require('./saleSeed');
+const seedAdmin = require('./adminSeed');
 
 // Datos de artistas
 const artistas = [
@@ -258,6 +259,7 @@ async function seed() {
         await seedClients();
         await seedSales();
         console.log('Clientes y ventas de prueba cargados correctamente.');
+        await seedAdmin();
 
     } catch (error) {
 
