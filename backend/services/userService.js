@@ -4,11 +4,24 @@ const HttpError = require('../utils/httpError');
 
 class UserService {
 
+    publicUser(user) {
+        return {
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+            createdAt: user.createdAt,
+            updatedAt: user.updatedAt
+        };
+    }
+
     async find() {
 
-        return await User.find()
+        const users = await User.find()
             .select('-password')
             .sort({ createdAt: -1 });
+
+        return users.map(user => this.publicUser(user));
     }
 
     async findOne(id) {
@@ -23,7 +36,7 @@ class UserService {
             );
         }
 
-        return user;
+        return this.publicUser(user);
     }
 
     async create(data) {
@@ -179,7 +192,7 @@ class UserService {
             throw new HttpError(404, 'Usuario no encontrado');
         }
 
-        return updated;
+        return this.publicUser(updated);
     }
 
     async delete(id, currentUserId) {

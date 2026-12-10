@@ -1,5 +1,5 @@
 const Client = require('../models/Client');
-const Sale = require('../models/Sale');
+const Sale = require('../models/Sales');
 const HttpError = require('../utils/httpError');
 
 class ClientService {

@@ -1,24 +1,12 @@
 const express = require('express');
-
 const controller = require('../controllers/userController');
-
-const authenticate = require('../middlewares/auth');
-
+const { auth: authenticate } = require('../middlewares/auth');
+const authorize = require('../middlewares/roleMiddleware');
 const router = express.Router();
 
 router.use(authenticate);
 
-router.use((req, res, next) => {
-
-    if (req.user?.role !== 'admin') {
-
-        return res.status(403).json({
-            message: 'No tienes permisos para administrar usuarios'
-        });
-    }
-
-    next();
-});
+router.use(authorize('admin'));
 
 router.get('/', controller.getAll);
 
