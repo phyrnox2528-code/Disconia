@@ -12,6 +12,7 @@ import CdFormulario from './pages/CdFormulario'
 import CdDetalle from './pages/CdDetalle'
 import Clients from './pages/Clients'
 import Sales from './pages/Sale'
+import Users from './pages/User'
 import useAuth from './hooks/useAuth'
 import './App.css'
 
@@ -31,6 +32,8 @@ function App() {
                     <Route path="/" element={<Panel />} />
                     <Route path="/clientes" element={<Clients user={usuario} />} />
                     <Route path="/ventas" element={<Sales user={usuario} />} />
+                    <Route path="/usuarios" element={<Users user={usuario} />} />
+                    <Route path="/users" element={<Users user={usuario} />} />
 
                     {/* Artistas */}
                     <Route path="/artistas" element={<Artistas />} />

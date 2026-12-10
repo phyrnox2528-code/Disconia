@@ -106,6 +106,24 @@ export default function Sales({ user }) {
 
     }, []);
 
+    useEffect(() => {
+
+        if (!selectedSale) return;
+
+        function closeOnEscape(event) {
+            if (event.key === 'Escape') {
+                setSelectedSale(null);
+            }
+        }
+
+        window.addEventListener('keydown', closeOnEscape);
+
+        return () => {
+            window.removeEventListener('keydown', closeOnEscape);
+        };
+
+    }, [selectedSale]);
+
     function addCD() {
 
         setError('');
@@ -691,74 +709,73 @@ export default function Sales({ user }) {
             </section>
 
             {selectedSale && (
+                <div
+                    className="sale-modal-backdrop"
+                    onClick={() => setSelectedSale(null)}
+                >
+                    <section
+                        className="sale-modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="sale-modal-title"
+                        onClick={event => event.stopPropagation()}
+                    >
+                        <div className="sale-modal-header">
+                            <h2 id="sale-modal-title">Detalle de venta</h2>
+                            <button
+                                type="button"
+                                className="sale-modal-close"
+                                aria-label="Cerrar detalle de venta"
+                                onClick={() => setSelectedSale(null)}
+                                autoFocus
+                            >
+                                ×
+                            </button>
+                        </div>
 
-                <section className="sale-panel">
+                        <p>
+                            Cliente: {selectedSale.client?.name || 'No disponible'}
+                        </p>
 
-                    <h2>Detalle de venta</h2>
+                        <p>
+                            Estado: {selectedSale.status}
+                        </p>
 
-                    <p>
-                        Cliente: {selectedSale.client?.name}
-                    </p>
+                        <p>
+                            Observaciones: {selectedSale.notes || 'Ninguna'}
+                        </p>
 
-                    <p>
-                        Estado: {selectedSale.status}
-                    </p>
-
-                    <p>
-                        Observaciones: {selectedSale.notes || 'Ninguna'}
-                    </p>
-
-                    <div className="sale-table-container">
-
-                        <table className="sale-table">
-
-                            <thead>
-                                <tr>
-                                    <th>CD</th>
-                                    <th>Cantidad</th>
-                                    <th>Precio</th>
-                                    <th>Subtotal</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-
-                                {selectedSale.details.map((item, index) => (
-
-                                    <tr key={index}>
-
-                                        <td>
-                                            {item.cd?.title ||
-                                                'CD no disponible'}
-                                        </td>
-
-                                        <td>{item.quantity}</td>
-
-                                        <td>{money(item.price)}</td>
-
-                                        <td>{money(item.subtotal)}</td>
-
+                        <div className="sale-table-container">
+                            <table className="sale-table">
+                                <thead>
+                                    <tr>
+                                        <th>CD</th>
+                                        <th>Cantidad</th>
+                                        <th>Precio</th>
+                                        <th>Subtotal</th>
                                     </tr>
+                                </thead>
+                                <tbody>
+                                    {selectedSale.details.map((item, index) => (
+                                        <tr key={index}>
+                                            <td>
+                                                {item.cd?.title ||
+                                                    'CD no disponible'}
+                                            </td>
+                                            <td>{item.quantity}</td>
+                                            <td>{money(item.price)}</td>
+                                            <td>{money(item.subtotal)}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
 
-                                ))}
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                    <h3>
-                        Total: {money(selectedSale.total)}
-                    </h3>
-
-                    <button onClick={() =>
-                        setSelectedSale(null)
-                    }>
-                        Cerrar detalle
-                    </button>
-
-                </section>
+                        <h3 className="sale-modal-total">
+                            Total: {money(selectedSale.total)}
+                        </h3>
+                    </section>
+                </div>
             )}
 
         </main>

@@ -28,6 +28,11 @@ function SideBar() {
         {enlaces.map((e) => (
           <NavLink key={e.ruta} to={e.ruta} end={e.fin}>{e.texto}</NavLink>
         ))}
+        {usuario?.role === 'admin' && (
+          <NavLink to="/users">
+            Usuarios
+          </NavLink>
+        )}
       </nav>
       <div className="usuario-activo">
         <p className="usuario-nombre">{usuario?.nombre}</p>

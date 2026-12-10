@@ -22,7 +22,7 @@ function routerAPI(app){
 
     router.use('/genres', auth, genresRouter);
     router.use('/cds', auth, cdsRouter);
-    router.use('/api/clients', clientRouter);
+    router.use('/clients', clientRouter);
     router.use('/sales', saleRoutes);
     router.use('/users', userRouter);
 }

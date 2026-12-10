@@ -1,0 +1,146 @@
+.admin-page {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.admin-panel {
+    padding: 25px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    color: #1e293b;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000015;
+}
+
+.admin-panel h2 {
+    margin-top: 0;
+}
+
+.admin-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.admin-page label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.admin-page input,
+.admin-page select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+.admin-page button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.admin-page button:hover {
+    opacity: 0.85;
+}
+
+.admin-page button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-form > .admin-actions {
+    grid-column: 1 / -1;
+}
+
+.admin-page .admin-danger {
+    background: #dc2626;
+}
+
+.admin-page .admin-secondary {
+    background: #64748b;
+}
+
+.admin-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+.admin-table th {
+    background: #f1f5f9;
+}
+
+.role-label {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.role-label.admin {
+    color: #1e40af;
+    background: #dbeafe;
+}
+
+.role-label.seller {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.admin-error {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.admin-success {
+    background: #dcfce7;
+    color: #166534;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+
+    .admin-page {
+        padding: 12px;
+    }
+
+    .admin-panel {
+        padding: 15px;
+    }
+
+    .admin-form {
+        grid-template-columns: 1fr;
+    }
+}
