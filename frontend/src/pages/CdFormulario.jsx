@@ -85,16 +85,14 @@ function CargaFormulario({ id }) {
     )
 
     // Mostrar modal cuando se edita
-    if (id) {
-        return (
-            <ModalCd titulo="Editar CD" bloqueado={enviando}>
-                {contenido}
-            </ModalCd>
-        )
-    }
-
-    // Mantener la página de registro
-    return contenido
+    return (
+    <ModalCd
+        titulo={id ? 'Editar CD' : 'Nuevo CD'}
+        bloqueado={enviando}
+    >
+        {contenido}
+    </ModalCd>
+)
 }
 
 // Gestionar el formulario
@@ -180,8 +178,6 @@ navigate('/cds', { replace: true })
 
     return (
         <section>
-
-            {!id && <h1>Nuevo CD</h1>}
 
             <div className="formulario">
 

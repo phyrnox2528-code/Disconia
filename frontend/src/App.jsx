@@ -10,6 +10,7 @@ import Generos, { GeneroFormulario } from './pages/Generos'
 import Cds from './pages/Cds'
 import CdFormulario from './pages/CdFormulario'
 import './App.css'
+import CdDetalle from './pages/CdDetalle'
 
 // junta las páginas públicas y las privadas del panel
 function App() {
@@ -37,6 +38,7 @@ function App() {
                     <Route path="/cds" element={<Cds />} />
                     <Route path="/cds/nuevo" element={<CdFormulario />} />
                     <Route path="/cds/:id/editar" element={<CdFormulario />} />
+                    <Route path="/cds/:id" element={<CdDetalle />} />
 
                 </Route>
             </Route>
