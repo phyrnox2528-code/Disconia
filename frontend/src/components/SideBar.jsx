@@ -1,5 +1,5 @@
-import { NavLink, useNavigate } from 'react-router-dom'
-import useAuth from '../hooks/useAuth'
+import { useState } from 'react'
+import { NavLink } from 'react-router-dom'
 
 const enlaces = [
   { ruta: '/', texto: 'Panel', fin: true },
@@ -11,32 +11,59 @@ const enlaces = [
 ]
 
 // crea el menú lateral del panel de administración
-function SideBar() {
-  const { usuario, logout } = useAuth()
-  const navigate = useNavigate()
+function SideBar({ user, logout }) {
+  const [open, setOpen] = useState(false)
 
-  // cierra la sesión y regresa al inicio de sesión
+  function closeMenu() {
+    setOpen(false)
+  }
+
   function salir() {
+    closeMenu()
     logout()
-    navigate('/login', { replace: true })
   }
 
   return (
-    <aside className="barra-lateral">
-      <div className="logo">Disco<span>nia</span></div>
-      <nav className="navegacion" aria-label="Navegación principal">
+    <aside className={`barra-lateral ${open ? 'open' : ''}`}>
+      <div className="sidebar-header">
+        <div className="logo">Disco<span>nia</span></div>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={open}
+          aria-controls="sidebar-navigation"
+          onClick={() => setOpen(previous => !previous)}
+        >
+          ☰
+        </button>
+      </div>
+      <nav
+        id="sidebar-navigation"
+        className="navegacion"
+        aria-label="Navegación principal"
+      >
         {enlaces.map((e) => (
-          <NavLink key={e.ruta} to={e.ruta} end={e.fin}>{e.texto}</NavLink>
+          <NavLink
+            key={e.ruta}
+            to={e.ruta}
+            end={e.fin}
+            onClick={closeMenu}
+          >
+            {e.texto}
+          </NavLink>
         ))}
-        {usuario?.role === 'admin' && (
-          <NavLink to="/users">
+        {(user?.role || user?.rol) === 'admin' && (
+          <NavLink to="/users" onClick={closeMenu}>
             Usuarios
           </NavLink>
         )}
       </nav>
       <div className="usuario-activo">
-        <p className="usuario-nombre">{usuario?.nombre}</p>
-        <p className="usuario-rol">{usuario?.rol === 'admin' ? 'Administrador' : 'Vendedor'}</p>
+        <p className="usuario-nombre">{user?.nombre || user?.name}</p>
+        <p className="usuario-rol">
+          {(user?.role || user?.rol) === 'admin' ? 'Administrador' : 'Vendedor'}
+        </p>
         <button type="button" className="boton-salir" onClick={salir}>Cerrar sesión</button>
       </div>
     </aside>
