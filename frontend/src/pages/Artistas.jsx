@@ -1,5 +1,5 @@
 
-import { ListadoCatalogo, EdicionCatalogo } from './CatalogoSimple'
+import { ListadoCatalogo } from './CatalogoSimple'
 
 import {
     obtenerArtistas,
@@ -9,7 +9,7 @@ import {
     eliminarArtista
 } from '../services/artistsService'
 
-// Columnas de la tabla de artistas
+// Columnas de la tabla
 const columnas = [
     {
         clave: 'nombre',
@@ -88,8 +88,20 @@ function validarArtista(datos) {
     return errores
 }
 
+// Configuración del formulario
+const formulario = {
+    campos,
+    valoresIniciales,
+    obtenerUno: obtenerArtista,
+    crear: crearArtista,
+    actualizar: actualizarArtista,
+    validar: validarArtista
+}
+
 // Página principal de artistas
-export default function Artistas() {
+export default function Artistas({
+    mostrarFormulario = false
+}) {
     return (
         <ListadoCatalogo
             titulo="Artistas"
@@ -98,22 +110,13 @@ export default function Artistas() {
             columnas={columnas}
             obtenerTodos={obtenerArtistas}
             eliminar={eliminarArtista}
+            formulario={formulario}
+            mostrarFormulario={mostrarFormulario}
         />
     )
 }
 
-// Página para registrar y editar artistas
+// Abrir el formulario encima de la tabla
 export function ArtistaFormulario() {
-    return (
-        <EdicionCatalogo
-            singular="artista"
-            ruta="/artistas"
-            campos={campos}
-            valoresIniciales={valoresIniciales}
-            obtenerUno={obtenerArtista}
-            crear={crearArtista}
-            actualizar={actualizarArtista}
-            validar={validarArtista}
-        />
-    )
+    return <Artistas mostrarFormulario={true} />
 }

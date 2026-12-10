@@ -1,5 +1,5 @@
 
-import { ListadoCatalogo, EdicionCatalogo } from './CatalogoSimple'
+import { ListadoCatalogo } from './CatalogoSimple'
 
 import {
     obtenerGeneros,
@@ -60,8 +60,20 @@ function validarGenero(datos) {
     return errores
 }
 
+// Configuración del formulario
+const formulario = {
+    campos,
+    valoresIniciales,
+    obtenerUno: obtenerGenero,
+    crear: crearGenero,
+    actualizar: actualizarGenero,
+    validar: validarGenero
+}
+
 // Página principal de géneros
-export default function Generos() {
+export default function Generos({
+    mostrarFormulario = false
+}) {
     return (
         <ListadoCatalogo
             titulo="Géneros"
@@ -70,22 +82,13 @@ export default function Generos() {
             columnas={columnas}
             obtenerTodos={obtenerGeneros}
             eliminar={eliminarGenero}
+            formulario={formulario}
+            mostrarFormulario={mostrarFormulario}
         />
     )
 }
 
-// Página para registrar y editar géneros
+// Abrir el formulario encima de la tabla
 export function GeneroFormulario() {
-    return (
-        <EdicionCatalogo
-            singular="género"
-            ruta="/generos"
-            campos={campos}
-            valoresIniciales={valoresIniciales}
-            obtenerUno={obtenerGenero}
-            crear={crearGenero}
-            actualizar={actualizarGenero}
-            validar={validarGenero}
-        />
-    )
+    return <Generos mostrarFormulario={true} />
 }

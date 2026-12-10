@@ -1,5 +1,5 @@
+import ModalCatalogo from './ModalCatalogo'
 
-// Confirmar antes de eliminar un registro
 export default function ConfirmarEliminacion({
     nombre,
     eliminando,
@@ -7,58 +7,41 @@ export default function ConfirmarEliminacion({
     onConfirmar,
     onCancelar
 }) {
-
     return (
-        <div className="modal-fondo">
-            <section
-                className="modal-contenido"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="titulo-eliminacion"
-            >
+        <ModalCatalogo
+            titulo="Confirmar eliminación"
+            bloqueado={eliminando}
+            onCerrar={onCancelar}
+        >
+            <p>
+                ¿Deseas eliminar <strong>{nombre}</strong>?
+            </p>
 
-                <h2 id="titulo-eliminacion">
-                    Confirmar eliminación
-                </h2>
-
-                <p>
-                    ¿Estás seguro de que deseas eliminar
-                    {' '}<strong>{nombre}</strong>?
+            {error && (
+                <p className="mensaje mensaje-error" role="alert">
+                    {error}
                 </p>
+            )}
 
-                <p className="texto-suave">
-                    Esta acción no se puede deshacer.
-                </p>
+            <div className="acciones-formulario">
+                <button
+                    type="button"
+                    className="boton-peligro"
+                    onClick={onConfirmar}
+                    disabled={eliminando}
+                >
+                    {eliminando ? 'Eliminando...' : 'Eliminar'}
+                </button>
 
-                {error && (
-                    <p role="alert" className="mensaje mensaje-error">
-                        {error}
-                    </p>
-                )}
-
-                <div className="acciones-formulario">
-
-                    <button
-                        type="button"
-                        className="boton-secundario"
-                        onClick={onCancelar}
-                        disabled={eliminando}
-                    >
-                        Cancelar
-                    </button>
-
-                    <button
-                        type="button"
-                        className="boton-peligro"
-                        onClick={onConfirmar}
-                        disabled={eliminando}
-                    >
-                        {eliminando ? 'Eliminando...' : 'Eliminar'}
-                    </button>
-
-                </div>
-
-            </section>
-        </div>
+                <button
+                    type="button"
+                    className="boton-secundario"
+                    onClick={onCancelar}
+                    disabled={eliminando}
+                >
+                    Cancelar
+                </button>
+            </div>
+        </ModalCatalogo>
     )
 }
