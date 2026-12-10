@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import CampoFormulario from '../components/CampoFormulario'
 import useAuth from '../hooks/useAuth'
 import { validarRegistro } from '../utils/validaciones'
+import '../auth.css'
 
 // arma la página para crear una cuenta
 function Register() {
